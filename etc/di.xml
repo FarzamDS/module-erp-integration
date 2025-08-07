@@ -1,0 +1,16 @@
+<!--
+ * di.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd"> <!-- Configuration section -->
+    <preference for="DS\ERPIntegration\Helper\Services\ServiceInterface" type="DS\ERPIntegration\Helper\Services\Http" />
+    <type name="DS\ERPIntegration\Helper\Erp\Shims">
+        <plugin name="catch_shims_error" type="DS\ERPIntegration\Plugin\Helper\Erp\ShimsError" sortOrder="1"/>
+    </type>
+</config>

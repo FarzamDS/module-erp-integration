@@ -1,0 +1,45 @@
+<!--
+ * config.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <default> <!-- Configuration section -->
+        <erpconnector>
+            <configerp> <!-- Configuration section -->
+            	<enabledisable>1</enabledisable>
+                <environment><![CDATA[sandbox]]></environment>
+                <productionurl><![CDATA[https:
+                <productionusername><![CDATA[shopupply12345]]></productionusername>
+                <productionpassword>shopupply12345</productionpassword>
+                <sandboxurl><![CDATA[https:
+                <sandboxusername><![CDATA[74AQJTVZ2N3KQBC7]]></sandboxusername>
+                <sandboxpassword>shopupply12345</sandboxpassword>
+                <enablelog>0</enablelog>
+                <demopriceresponse>
+                    <![CDATA[{"prices":[{"price":1,"branch":1,"qty":1,"branchstock":321,"corpstock":1960,"sku":"simple-k2-001","allowbo":"true","error":"false","message":"","qtybreaks":[{"qtybreak":"1","qtyprice":18.11}]},{"price":14.12,"branch":1,"qty":5,"branchstock":3045,"corpstock":9748,"sku":"simple-k2-002","allowbo":"true","error":"false","message":"","qtybreaks":[{"qtybreak":"3","qtyprice":10},{"qtybreak":"5","qtyprice":8},{"qtybreak":"9","qtyprice":7}]},{"price":22.12,"branch":1,"qty":5,"branchstock":3045,"corpstock":9748,"sku":"simple-k2-003","allowbo":"true","error":"false","message":"","qtybreaks":[{"qtybreak":"3","qtyprice":10},{"qtybreak":"5","qtyprice":8},{"qtybreak":"9","qtyprice":7}]},{"price":21.12,"branch":1,"qty":5,"branchstock":3045,"corpstock":9748,"sku":"simple-k2-004","allowbo":"true","error":"false","message":"","qtybreaks":[{"qtybreak":"1","qtyprice":0.754}]},{"price":19.12,"branch":1,"qty":5,"branchstock":3045,"corpstock":9748,"sku":"simple-k2-005","allowbo":"true","error":"false","message":"","qtybreaks":[{"qtybreak":"1","qtyprice":0.754}]},{"price":17.12,"branch":1,"qty":5,"branchstock":3045,"corpstock":9748,"sku":"simple-k2-006","allowbo":"true","error":"false","message":"","qtybreaks":[{"qtybreak":"1","qtyprice":0.754}]},{"price":15.12,"branch":1,"qty":5,"branchstock":3045,"corpstock":9748,"sku":"simple-k2-008","allowbo":"true","error":"false","message":"","qtybreaks":[{"qtybreak":"1","qtyprice":0.754}]}],"status":"ok","message":""}]]>
+                </demopriceresponse>
+                <email_error_response>1</email_error_response>
+                <receiver_email><![CDATA[admin@shop.com]]></receiver_email>
+                <sender_email_identity>custom2</sender_email_identity>
+                <email_template>erpconnector_configerp_email_template</email_template>
+                <erp_failed_message><![CDATA[We are having issue connecting with our server, please try again or contact our sales person]]></erp_failed_message>
+                <erp_price_change_message><![CDATA[Price has been updated. Please check and continue.]]></erp_price_change_message>
+                <demo_customer_number>0</demo_customer_number>
+                <email_template_failed_order>erpconnector_configerp_email_template_failed_order</email_template_failed_order>
+            </configerp>
+            <shimserror>
+                <enable>1</enable>
+                <sender>general</sender>
+                <email_template>erpconnector_shimserror_email_template</email_template>
+                <enable_createorder>1</enable_createorder>
+                <enable_payinvoice>1</enable_payinvoice>
+                <enable_paydeposite>1</enable_paydeposite>
+            </shimserror>
+        </erpconnector>
+    </default>
+</config>

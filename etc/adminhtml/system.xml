@@ -1,0 +1,218 @@
+<!--
+ * system.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <system> <!-- Configuration section -->
+        <section id="erpconnector" translate="label" type="text" sortOrder="01" showInDefault="1">
+            <class>separator-top</class>
+            <label>ERP Connector</label>
+            <tab>kensium</tab>
+            <resource>DS_ERPIntegration::erp_connection</resource>
+            <group id="configerp" translate="label" type="text" sortOrder="1" showInDefault="1">
+                <label>ERP Configuration</label>
+                <field id="enabledisable" translate="label comment" type="select" sortOrder="1" showInDefault="1">
+                    <label>Enable ERP Connector</label>
+                    <source_model>Magento\Config\Model\Config\Source\Enabledisable</source_model>
+                </field>
+                <field id="environment" translate="label comment" type="select" sortOrder="2" showInDefault="1">
+                    <label>Environment</label>
+                    <source_model>DS\ERPIntegration\Model\System\Config\Source\Environment</source_model>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="productionurl" translate="label productionusername" type="text" sortOrder="3" showInDefault="1">
+                    <label>Production URL</label>
+                    <validate>required-entry</validate>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                        <field id="environment">production</field>
+                    </depends>
+                </field>
+                <field id="productionusername" translate="label productionusername" type="text" sortOrder="4" showInDefault="1">
+                    <label>Production User Name</label>
+                    <comment><![CDATA[ERP production username]]></comment>
+                    <validate>required-entry</validate>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                        <field id="environment">production</field>
+                    </depends>
+                </field>
+                <field id="productionpassword" translate="label productionpassword" type="password" sortOrder="5" showInDefault="1">
+                    <label>Production Password</label>
+                    <comment><![CDATA[ERP production password]]></comment>
+                    <validate>required-entry</validate>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                        <field id="environment">production</field>
+                    </depends>
+                </field>
+                <field id="sandboxurl" translate="label productionusername" type="text" sortOrder="6" showInDefault="1">
+                    <label>Sandbox URL</label>
+                    <validate>required-entry</validate>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                        <field id="environment">sandbox</field>
+                    </depends>
+                </field>
+                <field id="sandboxusername" translate="label sandboxusername" type="text" sortOrder="7" showInDefault="1">
+                    <label>Sandbox User Name</label>
+                    <comment><![CDATA[ERP sandbox username]]></comment>
+                    <validate>required-entry</validate>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                        <field id="environment">sandbox</field>
+                    </depends>
+                </field>
+                <field id="sandboxpassword" translate="label sandboxpassword" type="password" sortOrder="8" showInDefault="1">
+                    <label>Sandbox Password</label>
+                    <comment><![CDATA[ERP sandbox password]]></comment>
+                    <validate>required-entry</validate>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                        <field id="environment">sandbox</field>
+                    </depends>
+                </field>
+                <field id="enablelog" translate="label enablelog" type="select" sortOrder="8" showInDefault="1">
+                    <label>Enable Debug Log</label>
+                    <comment><![CDATA[Print ERP Response in log file]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="demopriceresponse" translate="label enablelog" type="textarea" sortOrder="9" showInDefault="1">
+                    <label>Dummy Product ERP Response</label>
+                    <comment><![CDATA[Dummy product price and inventory ERP response]]></comment>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                        <field id="enablelog">1</field>
+                    </depends>
+                </field>
+                <field id="email_error_response" translate="label comment" type="select" sortOrder="10" showInDefault="1">
+                    <label>Email Error Response</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="receiver_email" translate="label comment" type="text" sortOrder="11" showInDefault="1">
+                    <label>Send Email To</label>
+                    <validate>required-entry</validate>
+                    <comment><![CDATA[Add Multiple email by comma (,) separated]]></comment>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                        <field id="email_error_response">1</field>
+                    </depends>
+                </field>
+                <field id="sender_email_identity" translate="label" type="select" sortOrder="12" showInDefault="1" canRestore="1">
+                    <label>Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                        <field id="email_error_response">1</field>
+                    </depends>
+                </field>
+                <field id="email_template" translate="label comment" type="select" sortOrder="13" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Template</label>
+                    <comment>Email template chosen based on theme fallback when "Default" option is selected.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                        <field id="email_error_response">1</field>
+                    </depends>
+                </field>
+                <field id="erp_failed_message" translate="label comment" type="text" sortOrder="14" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>ERP Failed Order Message</label>
+                    <validate>required-entry</validate>
+                    <comment><![CDATA[This message will be shown, when Magento can't connect with ERP or we get any error.]]></comment>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="erp_price_change_message" translate="label comment" type="textarea" sortOrder="14" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>ERP Price Change Message</label>
+                    <validate>required-entry</validate>
+                    <comment><![CDATA[This message will be shown, when price updated in checkout.]]></comment>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="email_template_failed_order" translate="label comment" type="select" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Template For Failed Order</label>
+                    <comment>Email template chosen based on theme fallback when "Default" option is selected.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                        <field id="email_error_response">1</field>
+                    </depends>
+                </field>
+                <field id="demo_customer_number" translate="label comment" type="select" sortOrder="16" showInDefault="1">
+                    <label>Test Order Create With Wrong Customer Number</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Customer number is 9999999.</comment>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="shimserror" translate="label" type="text" sortOrder="2" showInDefault="1">
+                <label>ERP Error Log Configuration</label>
+                <field id="enable" translate="label comment" type="select" sortOrder="1" showInDefault="1">
+                    <label>Enable Error Log</label>
+                    <source_model>Magento\Config\Model\Config\Source\Enabledisable</source_model>
+                </field>
+                <field id="sender" translate="label" type="select" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="3" canRestore="1">
+                    <label>Sender Email</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="add_cc" translate="label" type="text" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Admin Email Recipient(s)</label>
+                    <comment><![CDATA[if more then one mail please seperate by Comma (,) ]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                        <field id="admin_notify">1</field>
+                    </depends>
+                </field>
+                <field id="email_template" translate="label comment" type="select" sortOrder="4" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Template For Failed API Call</label>
+                    <comment>Email template chosen based on theme fallback when "Default" option is selected.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="enable_createorder" translate="label comment" type="select" sortOrder="5" showInDefault="1">
+                    <label>Enable for Create Order</label>
+                    <source_model>Magento\Config\Model\Config\Source\Enabledisable</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="enable_payinvoice" translate="label comment" type="select" sortOrder="6" showInDefault="1">
+                    <label>Enable for Pay Invoice</label>
+                    <source_model>Magento\Config\Model\Config\Source\Enabledisable</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="enable_paydeposite" translate="label comment" type="select" sortOrder="7" showInDefault="1">
+                    <label>Enable for Pay Deposite</label>
+                    <source_model>Magento\Config\Model\Config\Source\Enabledisable</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

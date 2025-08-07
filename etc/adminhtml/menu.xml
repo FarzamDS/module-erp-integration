@@ -1,0 +1,20 @@
+<!--
+ * menu.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd"> <!-- Configuration section -->
+    <menu>
+        <add id="DS_ERPIntegration::settings_erp"
+             title="General Configuration"
+             sortOrder="2" module="DS_ERPIntegration"
+             resource="Kensium_Core::settings_erp"
+             parent="Kensium_Core::erpconector"
+             action="adminhtml/system_config/edit/section/erpconnector"/>
+    </menu>
+</config>

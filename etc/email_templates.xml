@@ -1,0 +1,14 @@
+<!--
+ * email_templates.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <template id="erpconnector_configerp_email_template" label="ERP error log" file="erp_error.html" type="html" module="DS_ERPIntegration" area="frontend"/> <!-- Configuration section -->
+    <template id="erpconnector_configerp_email_template_failed_order" label="Order Faild To Create in SHIMS" file="order_error.html" type="html" module="DS_ERPIntegration" area="frontend"/>
+    <template id="erpconnector_shimserror_email_template" label="SHIMS API Error" file="api_error.html" type="html" module="DS_ERPIntegration" area="frontend"/>
+</config>
